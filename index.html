@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rättighetskollen – mänskliga rättigheter i vardagen</title>
+  <meta name="description" content="Mänskliga rättigheter för åk 7–9: FN:s förklaring, barnkonventionen, yttrandefrihet på nätet, diskriminering och FN:s arbete – i fem stationer och ett quiz.">
+  <meta name="skolappar:version" content="1.1.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations -->
+    <section class="screen" id="home">
+      <h1>Rättighetskollen</h1>
+      <p class="lead">Alla människor är födda fria och lika i värde och rättigheter. Men vad betyder det när du skriver i en gruppchatt, söker sommarjobb eller inte släpps in någonstans?</p>
+      <div class="stations">
+        <button class="station" data-go="vardag" type="button"><span class="glyph" aria-hidden="true">§</span><b>Rättigheter i vardagen</b><small>dra situationen till rätt artikel i FN:s förklaring</small><i id="star-vardag"></i><span class="klar" id="klar-vardag"></span></button>
+        <button class="station" data-go="barn" type="button"><span class="glyph" aria-hidden="true">18</span><b>Rätt eller önskan?</b><small>barnkonventionen – svep kortet</small><i id="star-barn"></i><span class="klar" id="klar-barn"></span></button>
+        <button class="station" data-go="grans" type="button"><span class="glyph" aria-hidden="true">⚖</span><b>Var går gränsen?</b><small>yttrandefrihet mot andras skydd</small><i id="star-grans"></i><span class="klar" id="klar-grans"></span></button>
+        <button class="station" data-go="disk" type="button"><span class="glyph" aria-hidden="true">≠</span><b>Diskriminering?</b><small>grund och form enligt lagen</small><i id="star-disk"></i><span class="klar" id="klar-disk"></span></button>
+        <button class="station" data-go="tid" type="button"><span class="glyph" aria-hidden="true">→</span><b>Från 1945 till i dag</b><small>lägg FN:s och Sveriges steg i ordning</small><i id="star-tid"></i><span class="klar" id="klar-tid"></span></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">✓</span><b>Slutquiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i><span class="klar" id="klar-quiz"></span></button>
+      </div>
+      <p class="progress" id="progress" aria-live="polite"></p>
+      <div class="row">
+        <button class="ghost" data-go="teacher" type="button">För läraren</button>
+      </div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="teacher" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Det här tränar appen (Lgr22, samhällskunskap 7–9)</h3>
+        <ul class="plain">
+          <li><b>SH.7-9.4.3</b> Friheter, rättigheter och skyldigheter i demokratiska samhällen. Dilemman som hänger samman med demokratiska rättigheter och skyldigheter, till exempel gränsen mellan yttrandefrihet och kränkningar i sociala medier.</li>
+          <li><b>SH.7-9.4.1</b> Kränkningar av de mänskliga rättigheterna i olika delar av världen och internationellt arbete för att främja mänskliga rättigheter.</li>
+          <li><b>SH.7-9.3.5</b> FN:s syfte, huvuduppgifter och verksamhet samt det nordiska samarbetets bakgrund och innehåll. (Här: FN:s syfte och arbete för mänskliga rättigheter.)</li>
+          <li><b>SH.7-9.1.1</b> Människors identiteter, ekonomiska resurser och möjligheter i samhället och hur dessa kan påverkas av bland annat socioekonomisk bakgrund, kön, ålder och etnicitet. Begreppen makt, rättvisa, jämlikhet och jämställdhet. (Här: diskriminering.)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol class="plain">
+          <li>Starta med "Rätt eller önskan?" på storskärm: klassen röstar med handen innan du sveper – och motiverar.</li>
+          <li>Låt eleverna göra "Var går gränsen?" och "Diskriminering?" i par (10–15 min) och skriva ned ett fall de var oense om.</li>
+          <li>Avsluta med slutquizet, och diskutera: vilken rättighet krockade med vilken – och vem avgör?</li>
+          <li>Varje station börjar med ett löst exempel och har en ledtråd. En station är klar vid minst 80 % rätt på första försöket; resultatet slutar med en diskussionsfråga ni kan ta i helklass.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Om innehållet</h3>
+        <p>Artikelnummer följer FN:s allmänna förklaring (1948) och barnkonventionen. Diskrimineringsgrunderna och formerna följer diskrimineringslagen (2008:567). Brotten i "Var går gränsen?" är förenklade: om något är brott avgör en domstol i det enskilda fallet. Stjärnor och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+
+    <!-- Station 1: drag a situation to a right -->
+    <section class="screen" id="vardag" hidden>
+      <h2>Rättigheter i vardagen <span class="count" id="v-count"></span></h2>
+      <p class="task">Vilken rättighet i FN:s förklaring handlar det om? Dra kortet – eller tryck på rätt ruta.</p>
+      <div class="dots" id="v-dots" aria-hidden="true"></div>
+      <div class="intro" id="v-intro" hidden></div>
+      <div class="play" id="v-play">
+        <div class="hintrow"><button class="ghost hintbtn" id="v-hint" type="button">Ledtråd</button><p class="hinttext" id="v-hinttext" hidden></p></div>
+        <div class="dragcard" id="v-card" role="group" aria-label="Situation"></div>
+        <div class="zones" id="v-zones"></div>
+        <p class="feedback" id="v-fb" aria-live="assertive"></p>
+        <button class="primary next" id="v-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="v-done"></div>
+    </section>
+
+    <!-- Station 2: barnkonventionen – swipe -->
+    <section class="screen" id="barn" hidden>
+      <h2>Rätt eller önskan? <span class="count" id="b-count"></span></h2>
+      <p class="task">Barnkonventionen är svensk lag sedan 2020 och gäller alla under 18. Står det här i den? Svep åt höger eller vänster.</p>
+      <div class="dots" id="b-dots" aria-hidden="true"></div>
+      <div class="intro" id="b-intro" hidden></div>
+      <div class="play" id="b-play">
+        <div class="hintrow"><button class="ghost hintbtn" id="b-hint" type="button">Ledtråd</button><p class="hinttext" id="b-hinttext" hidden></p></div>
+        <div class="swipe">
+          <div class="dragcard big" id="b-card" role="group" aria-label="Påstående"></div>
+        </div>
+        <div class="row two">
+          <button class="answer no" id="b-no" type="button" aria-label="Inte en rättighet – en önskan">← Önskan</button>
+          <button class="answer yes" id="b-yes" type="button" aria-label="En rättighet i barnkonventionen">Rättighet →</button>
+        </div>
+        <p class="feedback" id="b-fb" aria-live="assertive"></p>
+        <button class="primary next" id="b-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="b-done"></div>
+    </section>
+
+    <!-- Station 3: freedom of speech or a crime – the scale -->
+    <section class="screen" id="grans" hidden>
+      <h2>Var går gränsen? <span class="count" id="g-count"></span></h2>
+      <p class="task">Någon lägger ut det här. Skyddas det av yttrandefriheten, eller kan det vara ett brott? Dra inlägget till en vågskål.</p>
+      <div class="dots" id="g-dots" aria-hidden="true"></div>
+      <div class="intro" id="g-intro" hidden></div>
+      <div class="play" id="g-play">
+        <div class="hintrow"><button class="ghost hintbtn" id="g-hint" type="button">Ledtråd</button><p class="hinttext" id="g-hinttext" hidden></p></div>
+        <div class="dragcard post" id="g-card" role="group" aria-label="Inlägg"></div>
+        <div class="scale" id="g-scale">
+          <svg class="beam" viewBox="0 0 400 70" aria-hidden="true">
+            <polygon points="200,6 186,62 214,62" fill="#9aa7b4"/>
+            <g id="g-beam"><rect x="40" y="10" width="320" height="8" rx="4" fill="#1f4e79"/><circle cx="200" cy="14" r="7" fill="#c4551f"/></g>
+          </svg>
+          <button class="pan" id="g-ok" type="button" aria-label="Skyddas av yttrandefriheten"><span class="dish" id="g-ok-dish"></span><b>Yttrandefrihet</b><small>skyddat</small></button>
+          <button class="pan" id="g-crime" type="button" aria-label="Kan vara ett brott"><span class="dish" id="g-crime-dish"></span><b>Kan vara brott</b><small>andras skydd väger tyngre</small></button>
+        </div>
+        <p class="feedback" id="g-fb" aria-live="assertive"></p>
+        <button class="primary next" id="g-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="g-done"></div>
+    </section>
+
+    <!-- Station 4: discrimination – ground, then form -->
+    <section class="screen" id="disk" hidden>
+      <h2>Diskriminering? <span class="count" id="d-count"></span></h2>
+      <div class="dots" id="d-dots" aria-hidden="true"></div>
+      <div class="intro" id="d-intro" hidden></div>
+      <div class="play" id="d-play">
+        <div class="hintrow"><button class="ghost hintbtn" id="d-hint" type="button">Ledtråd</button><p class="hinttext" id="d-hinttext" hidden></p></div>
+        <div class="case" id="d-case"></div>
+        <p class="task" id="d-ask"></p>
+        <div class="tiles" id="d-tiles"></div>
+        <p class="feedback" id="d-fb" aria-live="assertive"></p>
+        <button class="primary next" id="d-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="d-done"></div>
+    </section>
+
+    <!-- Station 5: the timeline -->
+    <section class="screen" id="tid" hidden>
+      <h2>Från 1945 till i dag <span class="count" id="t-count"></span></h2>
+      <p class="task">Tryck på händelserna i den ordning de hände – äldst först. Tryck i listan för att ta tillbaka.</p>
+      <div class="dots" id="t-dots" aria-hidden="true"></div>
+      <div class="intro" id="t-intro" hidden></div>
+      <div class="play" id="t-play">
+        <div class="hintrow"><button class="ghost hintbtn" id="t-hint" type="button">Ledtråd</button><p class="hinttext" id="t-hinttext" hidden></p></div>
+        <ol class="slots" id="t-slots"></ol>
+        <div class="pool" id="t-pool"></div>
+        <button class="primary next" id="t-check" type="button" hidden>Kolla ordningen</button>
+        <p class="feedback" id="t-fb" aria-live="assertive"></p>
+        <button class="primary next" id="t-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="t-done"></div>
+    </section>
+
+    <!-- The final quiz -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <div class="dots" id="q-dots" aria-hidden="true"></div>
+      <div class="play" id="q-play">
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="primary next" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+      <div class="result" id="q-done"></div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
